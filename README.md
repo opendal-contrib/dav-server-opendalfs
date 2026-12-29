@@ -1,28 +1,41 @@
-# Apache OpenDAL™ dav-server integration
+# dav-server-opendalfs
 
-[![Build Status]][actions] [![Latest Version]][crates.io] [![Crate Downloads]][crates.io] [![chat]][discord]
+[![CI](https://github.com/opendal-contrib/dav-server-opendalfs/actions/workflows/ci.yml/badge.svg)](https://github.com/opendal-contrib/dav-server-opendalfs/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/dav-server-opendalfs.svg)](https://crates.io/crates/dav-server-opendalfs)
+[![Downloads](https://img.shields.io/crates/d/dav-server-opendalfs.svg)](https://crates.io/crates/dav-server-opendalfs)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-[build status]: https://img.shields.io/github/actions/workflow/status/apache/opendal/ci_integration_dav_server.yml?branch=main
-[actions]: https://github.com/apache/opendal/actions?query=branch%3Amain
-[latest version]: https://img.shields.io/crates/v/dav-server-opendalfs.svg
-[crates.io]: https://crates.io/crates/dav-server-opendalfs
-[crate downloads]: https://img.shields.io/crates/d/dav-server-opendalfs.svg
-[chat]: https://img.shields.io/discord/1081052318650339399
-[discord]: https://opendal.apache.org/discord
+`dav-server-opendalfs` is a [`dav-server`](https://github.com/messense/dav-server-rs) implementation using [Apache OpenDAL™](https://opendal.apache.org/) (community-supported).
 
-`dav-server-opendalfs` is an [`dav-server`](https://github.com/messense/dav-server-rs) implementation using opendal.
+> **Note:** This project is maintained by members of the Apache OpenDAL™ community as a community-supported integration under `opendal-contrib`. It is developed and released independently outside the Apache Software Foundation (ASF) release process. Apache OpenDAL, OpenDAL, and Apache are trademarks of the Apache Software Foundation.
 
-This crate can help you to access ANY storage services with the same webdav API.
+This crate can help you to access ANY storage services with the same WebDAV API.
 
 This crate re-exports `dav_server` so downstream code can use the same version as the integration.
 
+## Installation
+
+Add this crate and an OpenDAL 0.60 backend dependency to your project:
+
+```toml
+[dependencies]
+dav-server-opendalfs = "0.8"
+opendal = "0.60"
+```
+
+`dav-server-opendalfs` depends on the released `opendal-core` 0.60 crate. Keep your
+direct `opendal` or `opendal-core` dependency on 0.60 so `OpendalFs::new` receives
+the matching `Operator` type.
+
 ## Useful Links
 
-- Documentation: [release](https://docs.rs/dav-server-opendalfs/) | [dev](https://opendal.apache.org/docs/integrations/dav-server/target/doc/dav_server_opendalfs/)
+- Documentation: [docs.rs](https://docs.rs/dav-server-opendalfs/)
+- Repository: [GitHub](https://github.com/opendal-contrib/dav-server-opendalfs)
+- Apache OpenDAL: [opendal.apache.org](https://opendal.apache.org/)
 
 ## Examples
 
-```
+```rust
 use anyhow::Result;
 use dav_server_opendalfs::dav_server::davpath::DavPath;
 use dav_server_opendalfs::dav_server::fs::DavFileSystem;
@@ -54,14 +67,6 @@ incomplete entries and direct lookups still use `stat`.
 Enforce access control on the listing itself. Relying on a failed per-file
 `stat` to hide entries is unsupported.
 
-## Branding
+## License
 
-The first and most prominent mentions must use the full form: **Apache OpenDAL™** of the name for any individual usage (webpage, handout, slides, etc.) Depending on the context and writing style, you should use the full form of the name sufficiently often to ensure that readers clearly understand the association of both the OpenDAL project and the OpenDAL software product to the ASF as the parent organization.
-
-For more details, see the [Apache Product Name Usage Guide](https://www.apache.org/foundation/marks/guide).
-
-## License and Trademarks
-
-Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
-
-Apache OpenDAL, OpenDAL, and Apache are either registered trademarks or trademarks of the Apache Software Foundation.
+Licensed under the [Apache License, Version 2.0](LICENSE).
