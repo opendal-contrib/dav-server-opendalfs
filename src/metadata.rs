@@ -68,7 +68,7 @@ impl DavMetaData for OpendalMetaData {
 
     fn modified(&self) -> FsResult<SystemTime> {
         match self.metadata.last_modified() {
-            Some(t) => SystemTime::try_from(t).map_err(|_| FsError::GeneralFailure),
+            Some(t) => Ok(t.into()),
             None => Err(FsError::GeneralFailure),
         }
     }
@@ -91,7 +91,7 @@ impl DavMetaData for OpendalMetaData {
 
     fn status_changed(&self) -> FsResult<SystemTime> {
         match self.metadata.last_modified() {
-            Some(t) => SystemTime::try_from(t).map_err(|_| FsError::GeneralFailure),
+            Some(t) => Ok(t.into()),
             None => Err(FsError::GeneralFailure),
         }
     }

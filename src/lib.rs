@@ -15,11 +15,20 @@
 // specific language governing permissions and limitations
 // under the License.
 
-//! dav-server-opendalfs is an dav-server implementation using opendal.
+//! `dav-server-opendalfs` is a [`dav_server`] backend for
+//! [Apache OpenDAL™](https://opendal.apache.org/) (community-supported).
 //!
-//! This crate can help you to access ANY storage services with the same webdav API.
+//! This crate can help you to access ANY storage services with the same WebDAV API.
 //!
 //! Use the re-exported [`dav_server`] crate to access the version used by this integration.
+//!
+//! The crate depends on released `opendal-core` 0.60. Applications that use the
+//! `opendal` facade directly should use `opendal` 0.60 alongside this crate.
+//!
+//! This project is maintained by members of the Apache OpenDAL™ community as a
+//! community-supported integration under `opendal-contrib`. It is developed and released
+//! independently outside the Apache Software Foundation (ASF) release process. Apache
+//! OpenDAL, OpenDAL, and Apache are trademarks of the Apache Software Foundation.
 //!
 //! ## `PUT` parent collection checks
 //!
