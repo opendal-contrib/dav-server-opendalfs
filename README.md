@@ -55,9 +55,9 @@ or through the registry to `OpendalFs::new`.
 `opendal-core` 0.60 always registers the `memory` scheme:
 
 ```rust
-use anyhow::Result;
 use dav_server_opendalfs::OpendalFs;
 use opendal::Operator;
+use opendal::Result;
 
 fn main() -> Result<()> {
     let op = Operator::from_uri("memory://")?;
@@ -72,6 +72,15 @@ feature is active, or after calling `opendal::init_default_registry()`. Split se
 crates provide their own `register_*_service` functions that accept `OperatorRegistry::get()`.
 
 ## Examples
+
+The test below uses `anyhow` and `tokio` in addition to the dependencies above.
+Add them to your `[dev-dependencies]`:
+
+```toml
+[dev-dependencies]
+anyhow = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
 
 ```rust
 use anyhow::Result;
