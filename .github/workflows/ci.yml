@@ -60,3 +60,35 @@ jobs:
             -D rustdoc::invalid_rust_codeblocks
             -D rustdoc::bare_urls
         run: cargo doc --lib --no-deps --all-features
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          if find . \( -path ./.git -o -path ./target \) -prune -o -xtype l -print | grep -q .; then
+            echo "dangling symlink found in source tree" >&2
+            exit 1
+          fi
+          cargo package --locked
+          rm -rf target/package/verify
+          mkdir -p target/package/verify
+          shopt -s nullglob
+          archives=(target/package/*.crate)
+          if [ "${#archives[@]}" -eq 0 ]; then
+            echo "no package archive found" >&2
+            exit 1
+          fi
+          for archive in "${archives[@]}"; do
+            name="$(basename "$archive" .crate)"
+            tar -xzf "$archive" -C target/package/verify
+            for file in LICENSE NOTICE; do
+              path="target/package/verify/$name/$file"
+              if [ -L "$path" ] || [ ! -f "$path" ] || [ ! -s "$path" ]; then
+                echo "missing or non-regular $file in $archive" >&2
+                exit 1
+              fi
+            done
+          done
+          if find target/package/verify -xtype l -print | grep -q .; then
+            echo "dangling symlink found in package archive" >&2
+            exit 1
+          fi
