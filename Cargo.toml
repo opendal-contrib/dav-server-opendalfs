@@ -20,9 +20,12 @@ description = "dav-server (WebDAV) backend for Apache OpenDAL™ (community-supp
 name = "dav-server-opendalfs"
 version = "0.8.0"
 edition = "2024"
+documentation = "https://docs.rs/dav-server-opendalfs"
 homepage = "https://github.com/opendal-contrib/dav-server-opendalfs"
+keywords = ["webdav", "dav-server", "opendal", "storage"]
 license = "Apache-2.0"
 repository = "https://github.com/opendal-contrib/dav-server-opendalfs"
+categories = ["filesystem", "web-programming"]
 rust-version = "1.95"
 
 [dependencies]
